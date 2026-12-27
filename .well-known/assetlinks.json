@@ -1,1 +1,27 @@
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"app.laneform.reader","sha256_cert_fingerprints":["7E:85:D6:A5:6C:43:F1:55:30:25:A1:BA:FF:C9:F6:60:7D:A6:BA:29:8C:ED:C8:D9:FB:A8:2B:0E:34:A6:60:19"]}}]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.laneform.reader",
+      "sha256_cert_fingerprints": [
+        "7E:85:D6:A5:6C:43:F1:55:30:25:A1:BA:FF:C9:F6:60:7D:A6:BA:29:8C:ED:C8:D9:FB:A8:2B:0E:34:A6:60:19",
+        "D5:CD:92:89:BD:4C:9F:38:8C:85:73:00:75:1B:D1:85:E1:49:5D:25:8C:0C:CF:64:74:02:54:42:AF:1E:C8:4E"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.polkspec.threatpicture",
+      "sha256_cert_fingerprints": [
+        "D0:76:82:33:20:37:3C:9E:02:5B:6E:9A:35:67:F7:3D:A1:A6:E9:BB:C7:7D:4C:68:51:1F:EE:A6:1B:9E:2B:4C"
+      ]
+    }
+  }
+]
