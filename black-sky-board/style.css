@@ -1,0 +1,58 @@
+/* Thematic match to Family Threat Picture (polk-spec.github.io/threat-picture).
+   Palette/type extracted Dec 27, 2026 from the app's live CSS cascade
+   (app.css -> v2.css overrides -> v22.css level chips). Effective values:
+   bg #070b10, panel #0d141c, panel2 #121c27, line #1e2b3a, text #e4ebf2,
+   muted #8fa0b3, accent gold #e0a82e, info #38bdf8, link #8cc8ff;
+   level scale green #3fb27f / blue #4f8fd6 / yellow #e0b030 /
+   orange #e8762c / red #e04848. Body system-ui; mono uppercase
+   letterspaced labels; 12px panel cards; banner card = 6px left border. */
+:root{
+  --bg:#070b10;--panel:#0d141c;--panel2:#121c27;--line:#1e2b3a;--text:#e4ebf2;--muted:#8fa0b3;
+  --accent:#e0a82e;--info:#38bdf8;--ok:#34c38f;--warn:#e9b949;--bad:#ef5350;
+  --low:#3fb27f;--guarded:#4f8fd6;--elevated:#e0b030;--high:#e8762c;--severe:#e04848;
+  --radius:12px;
+  --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{background-image:radial-gradient(ellipse at top,rgba(56,189,248,.05),transparent 55%)}
+a{color:#8cc8ff}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(7,11,16,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.95rem}
+.tbd{color:var(--accent);font-size:.75em}
+nav a{color:#8cc8ff;text-decoration:none;margin-left:16px;font-size:.92rem}
+nav a:hover{text-decoration:underline}
+main{max-width:920px;margin:0 auto;padding:14px 16px 32px}
+footer{max-width:920px;margin:0 auto;padding:16px;color:var(--muted);font-size:.85em;border-top:1px solid var(--line)}
+/* banner in the app notice language */
+.banner{max-width:920px;margin:10px auto 0;padding:8px 14px;border-radius:8px;background:#3a2d12;color:#ffe3a6;font:700 .78rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+h1{font-size:2rem;line-height:1.15;letter-spacing:.01em}
+h2{font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#9fb3c8;margin:26px 0 10px;font-weight:700}
+h3{font-size:.95rem;margin:4px 0 8px;color:#c8d6e5}
+.clock{font-size:clamp(4rem,14vw,7rem);font-weight:800;line-height:1.05;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.unit{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+/* app banner-card language: level-color left edge, gold accent by default.
+   No threat level is asserted for the clock, so the edge stays accent gold. */
+.lvl-card{border-left:6px solid var(--accent);background:linear-gradient(90deg,rgba(255,255,255,.02),transparent),var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.stat b{display:block;font-size:1.35rem;font-weight:700;color:var(--text);text-transform:none;letter-spacing:0}
+button{background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;cursor:not-allowed;font:inherit}
+/* classification-chip language (app .gy), outlined: inclusion is not a threat level */
+.pill{display:inline-block;font:700 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:3px 6px;margin-right:6px;vertical-align:middle}
+.counted{color:var(--low)}.fractional{color:var(--elevated)}.watchlist{color:var(--muted)}
+.judgment{color:var(--warn);font-weight:700}
+input,select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;margin:4px 4px 4px 0;font:inherit}
+table{width:100%;border-collapse:collapse;font-size:.92em}
+th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+details{margin-top:6px}summary{cursor:pointer;color:#8cc8ff}
+code,pre{background:var(--panel);border-radius:6px}
+pre{padding:14px;overflow:auto;border:1px solid var(--line)}
+.bar{height:14px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+@media(max-width:640px){nav a{margin-left:9px;font-size:.88em}th:nth-child(3),td:nth-child(3){display:none}}
